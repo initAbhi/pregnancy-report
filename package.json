@@ -1,0 +1,12 @@
+{
+  "name": "pregnancy-report",
+  "private": true,
+  "workspaces": ["fe", "be"],
+  "scripts": {
+    "dev:fe": "bun --cwd fe run dev -- --port 3090",
+    "dev:be": "bun --cwd be run start:dev",
+    "build:fe": "bun --cwd fe run build",
+    "build:be": "bun --cwd be run build",
+    "build": "bun run build:be && bun run build:fe"
+  }
+}
