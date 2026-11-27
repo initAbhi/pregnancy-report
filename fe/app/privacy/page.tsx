@@ -160,7 +160,7 @@ export default function Page() {
           <code>
             _fbc
           </code>
-          , and we send server-side Meta Conversions API purchase events. A purchase event may include hashed email and phone values. You can turn analytics and advertising measurement off at any time from Cookie settings; turning them off stops further events and pixels on your next page load.
+          . Browser purchase and funnel events may include order value and product identifiers. You can turn analytics and advertising measurement off at any time from Cookie settings; turning them off stops further events and pixels on your next page load.
         </p>
         <p>
           We use browser storage to remember your first-touch campaign details, a session identifier and your cart attribution during checkout. You can change or withdraw your cookie choice at any time using the

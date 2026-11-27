@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { MiniHeader } from "@/components/MiniHeader";
 import { apiJson } from "@/lib/api";
 import { STORE } from "@/lib/config";
+import {
+  trackAddPaymentInfo,
+  trackInitiateCheckout,
+  trackPurchase,
+  trackViewContent,
+} from "@/lib/meta-pixel";
 
 declare global {
   interface Window {
@@ -81,6 +87,11 @@ export default function CheckoutClient() {
     return Math.max(100, STORE.pricePaise - discount);
   }, [couponApplied]);
 
+  useEffect(() => {
+    trackViewContent();
+    trackInitiateCheckout(STORE.pricePaise);
+  }, []);
+
   async function applyCoupon() {
     setCouponError(null);
     try {
@@ -124,12 +135,19 @@ export default function CheckoutClient() {
         }),
       });
 
+      trackInitiateCheckout(checkout.amount_paise);
+
       if (checkout.demo_available && !checkout.razorpay_key_id) {
         const verified = await apiJson<VerifyResponse>(
           `/checkout/${encodeURIComponent(checkout.order_number)}/demo-complete`,
           { method: "POST" },
         );
         if (!verified.download_token) throw new Error("Payment succeeded but download link missing.");
+        trackPurchase({
+          orderNumber: checkout.order_number,
+          amountPaise: checkout.amount_paise,
+          email: checkout.customer.email,
+        });
         window.location.href = `/download/${verified.download_token}`;
         return;
       }
@@ -143,6 +161,8 @@ export default function CheckoutClient() {
         `/checkout/${encodeURIComponent(checkout.order_number)}/payment-started`,
         { method: "POST" },
       );
+
+      trackAddPaymentInfo(checkout.amount_paise);
 
       const rzp = new window.Razorpay({
         key: checkout.razorpay_key_id,
@@ -173,6 +193,11 @@ export default function CheckoutClient() {
             if (!verified.download_token) {
               throw new Error("Payment verified but download link missing.");
             }
+            trackPurchase({
+              orderNumber: checkout.order_number,
+              amountPaise: checkout.amount_paise,
+              email: checkout.customer.email,
+            });
             window.location.href = `/download/${verified.download_token}`;
           } catch (err) {
             setBusy(false);

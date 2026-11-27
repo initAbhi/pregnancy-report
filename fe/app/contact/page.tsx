@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MiniHeader } from "@/components/MiniHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LegalNav } from "@/components/LegalNav";
+import { MetaLead } from "@/components/MetaEvent";
 
 export const metadata: Metadata = {
   title: "Contact us | Healthy Pregnancy",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <MetaLead />
       <MiniHeader />
       <main className="legal-page">
   <div className="legal-wrap">

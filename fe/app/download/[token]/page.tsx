@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { MiniHeader } from "@/components/MiniHeader";
 import { apiJson, apiUrl } from "@/lib/api";
 import { STORE } from "@/lib/config";
+import { trackPurchase } from "@/lib/meta-pixel";
 
 type Meta = {
   order_number: string;
@@ -30,7 +31,15 @@ export default function DownloadPage() {
     (async () => {
       try {
         const data = await apiJson<Meta>(`/download/${encodeURIComponent(token)}`);
-        if (!cancelled) setMeta(data);
+        if (!cancelled) {
+          setMeta(data);
+          if (!data.expired && data.order_number) {
+            trackPurchase({
+              orderNumber: data.order_number,
+              amountPaise: STORE.pricePaise,
+            });
+          }
+        }
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : "This download link is not valid.");

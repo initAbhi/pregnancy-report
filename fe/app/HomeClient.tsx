@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { trackViewContent } from "@/lib/meta-pixel";
 
 type Sample = { src: string; title: string; alt: string };
 
@@ -12,6 +13,10 @@ export default function HomePage() {
 
   const openSample = useCallback((s: Sample) => {
     setSample(s);
+  }, []);
+
+  useEffect(() => {
+    trackViewContent();
   }, []);
 
   useEffect(() => {

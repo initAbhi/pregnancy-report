@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MiniHeader } from "@/components/MiniHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LegalNav } from "@/components/LegalNav";
+import { MetaViewContent } from "@/components/MetaEvent";
 import { STORE } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <>
+      <MetaViewContent />
       <MiniHeader />
       <main className="legal-page">
         <div className="legal-wrap">
