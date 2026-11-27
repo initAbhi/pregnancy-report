@@ -39,7 +39,7 @@ export function SiteFooter({ homeAnchors = true }: { homeAnchors?: boolean }) {
           Educational content only; not a replacement for personalised professional medical advice, diagnosis or treatment. Always consult your doctor or dietitian about your individual needs. Digital products are for personal use and may not be resold or redistributed.
         </p>
         <p className="legal-identity">
-          Sold by LibraryBase · Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India ·{" "}
+          Sold by TrustExpertz · India ·{" "}
           <Link href="/contact">Contact us</Link>
         </p>
         <p className="setup" style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
@@ -57,8 +57,7 @@ export function SiteFooter({ homeAnchors = true }: { homeAnchors?: boolean }) {
           >
             Cookie settings
           </button>
-          <a href="tel:+919140860635">+91 9140860635</a>
-          <a href="mailto:ajay.yadav914086@gmail.com">ajay.yadav914086@gmail.com</a>
+          <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>
           <span>© 2026 Healthy Pregnancy</span>
         </p>
       </div>

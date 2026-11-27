@@ -7,7 +7,7 @@ import { LegalNav } from "@/components/LegalNav";
 export const metadata: Metadata = {
   title: "About us | Healthy Pregnancy",
   description:
-    "About LibraryBase / Healthy Pregnancy — who we are, what we sell, and how we support customers.",
+    "About TrustExpertz / Healthy Pregnancy — who we are, what we sell, and how we support customers.",
 };
 
 export default function AboutPage() {
@@ -33,7 +33,7 @@ export default function AboutPage() {
 
               <h2>Our business</h2>
               <p>
-                Healthy Pregnancy is operated by <strong>LibraryBase</strong>, based in Ulhasnagar,
+                Healthy Pregnancy is operated by <strong>TrustExpertz</strong>, operated from India,
                 Maharashtra, India. We create and sell digital educational products — currently the{" "}
                 <strong>Pregnancy Nutrition Guide</strong>, a 140-page illustrated PDF covering
                 week-by-week nutrition, Indian meal ideas, checklists, and postpartum basics.
@@ -46,7 +46,7 @@ export default function AboutPage() {
                 </li>
                 <li>
                   One-time purchase priced clearly on our{" "}
-                  <Link href="/pricing">pricing page</Link> (₹99 for the complete guide).
+                  <Link href="/pricing">pricing page</Link> (₹5 for the complete guide).
                 </li>
                 <li>
                   Instant delivery after successful payment via a secure download page and email
@@ -69,8 +69,7 @@ export default function AboutPage() {
               <p>
                 A real person replies Monday to Saturday, 10am–6pm IST. For download help, refunds or
                 order questions, email{" "}
-                <a href="mailto:ajay.yadav914086@gmail.com">ajay.yadav914086@gmail.com</a> or call /
-                WhatsApp <a href="tel:+919140860635">+91 9140860635</a>. Order numbers start with{" "}
+                <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a> at <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>. Order numbers start with{" "}
                 <strong>HP-</strong>.
               </p>
 
@@ -92,19 +91,19 @@ export default function AboutPage() {
 
               <h2>Registered / seller details</h2>
               <p>
-                <strong>LibraryBase</strong>
+                <strong>TrustExpertz</strong>
                 <br />
                 Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road,
                 <br />
-                Ulhasnagar-2, Maharashtra 421002, India
+                India
                 <br />
                 Email:{" "}
-                <a href="mailto:ajay.yadav914086@gmail.com">ajay.yadav914086@gmail.com</a>
+                <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>
                 <br />
-                Phone: <a href="tel:+919140860635">+91 9140860635</a>
+                Email: <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>
                 <br />
-                Grievance officer: Ajay Yadav ·{" "}
-                <a href="mailto:ajay.yadav914086@gmail.com">ajay.yadav914086@gmail.com</a>
+                Grievance officer: TrustExpertz Support ·{" "}
+                <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>
               </p>
             </div>
           </div>

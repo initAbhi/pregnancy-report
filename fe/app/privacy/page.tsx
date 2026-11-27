@@ -40,30 +40,30 @@ export default function Page() {
           Healthy Pregnancy
           is a digital store selling pregnancy nutrition and wellness ebooks. It is operated by
           <strong>
-            LibraryBase
+            TrustExpertz
           </strong>
           ,
-          Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India
+          India
           . In this policy, “we”, “us” and “our” refer to
           Healthy Pregnancy
           and its operator. You can reach us at
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           or
-          <a href="tel:+919140860635">
-            +91 9140860635
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           .
         </p>
         <p>
           Our grievance officer is
           <strong>
-            Ajay Yadav
+            TrustExpertz Support
           </strong>
           , reachable at
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           .
         </p>
@@ -227,16 +227,16 @@ export default function Page() {
         </h2>
         <p>
           You can ask us for a copy of the personal data we hold about you, ask us to correct it, or ask us to delete it where the law allows. Email
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           from the address used at checkout. We may need to verify your order before acting on a request. For data-protection grievances, contact our grievance officer,
           <strong>
-            Ajay Yadav
+            TrustExpertz Support
           </strong>
           , at
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           .
         </p>
@@ -260,16 +260,16 @@ export default function Page() {
         </p>
         <div className="legal-note">
           Data controller:
-          LibraryBase
+          TrustExpertz
           ·
-          Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India
+          India
           ·
-          ajay.yadav914086@gmail.com
-          · +91 9140860635
+          support@trustexpertz.com
+          · support@trustexpertz.com
           . Grievance officer:
-          Ajay Yadav
+          TrustExpertz Support
           ·
-          ajay.yadav914086@gmail.com
+          support@trustexpertz.com
           .
         </div>
       </div>

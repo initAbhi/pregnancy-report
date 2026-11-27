@@ -40,17 +40,17 @@ export default function Page() {
           Healthy Pregnancy
           sells digital pregnancy nutrition and wellness guides. It is operated by
           <strong>
-            LibraryBase
+            TrustExpertz
           </strong>
           ,
-          Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India
+          India
           . You can contact us at
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           or
-          <a href="tel:+919140860635">
-            +91 9140860635
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           .
         </p>
@@ -149,31 +149,31 @@ export default function Page() {
         </h2>
         <p>
           Questions about these terms or a consumer grievance? Write to
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           . Our grievance officer is
           <strong>
-            Ajay Yadav
+            TrustExpertz Support
           </strong>
           , reachable at
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           .
-          Phone: +91 9140860635.
+          Email: support@trustexpertz.com.
         </p>
         <p>
           We aim to acknowledge consumer grievances within 48 hours and resolve them within 15 days, subject to applicable law.
         </p>
         <div className="legal-note">
           Seller:
-          LibraryBase
+          TrustExpertz
           ·
-          Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India
+          India
           ·
-          ajay.yadav914086@gmail.com
-          · +91 9140860635
+          support@trustexpertz.com
+          · support@trustexpertz.com
         </div>
       </div>
     </div>

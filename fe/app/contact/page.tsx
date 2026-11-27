@@ -32,8 +32,8 @@ export default function Page() {
         </h2>
         <p>
           The quickest way to reach us is
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           . We usually reply within 1–2 business days. For download issues, include your order number (it starts with
           <strong>
@@ -42,11 +42,11 @@ export default function Page() {
           ) and we can send a fresh link.
         </p>
         <h2>
-          Call or WhatsApp
+          Email
         </h2>
         <p>
-          <a href="tel:+919140860635">
-            +91 9140860635
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           . Please avoid sharing payment details over the phone.
         </p>
@@ -96,29 +96,24 @@ export default function Page() {
         </h2>
         <p>
           <strong>
-            LibraryBase
+            TrustExpertz
           </strong>
           <br />
-          Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India
+          India
           <br />
           Email:
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
-          </a>
-          <br />
-          Phone:
-          <a href="tel:+919140860635">
-            +91 9140860635
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
         </p>
         <p>
           Grievance officer:
           <strong>
-            Ajay Yadav
+            TrustExpertz Support
           </strong>
           ·
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
         </p>
         <h2>

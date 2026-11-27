@@ -60,7 +60,7 @@ export default function Page() {
                 Digital access is available immediately once Razorpay confirms payment. If the
                 download page does not open or the email is delayed, use the{" "}
                 <Link href="/download/resend">resend download link</Link> page or email{" "}
-                <a href="mailto:ajay.yadav914086@gmail.com">ajay.yadav914086@gmail.com</a> with your
+                <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a> with your
                 order number (starts with <strong>HP-</strong>).
               </p>
 
@@ -88,15 +88,14 @@ export default function Page() {
 
               <h2>Seller contact</h2>
               <p>
-                <strong>LibraryBase</strong>
+                <strong>TrustExpertz</strong>
                 <br />
-                Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002,
                 India
                 <br />
                 Email:{" "}
-                <a href="mailto:ajay.yadav914086@gmail.com">ajay.yadav914086@gmail.com</a>
+                <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>
                 <br />
-                Phone: <a href="tel:+919140860635">+91 9140860635</a>
+                Email: <a href="mailto:support@trustexpertz.com">support@trustexpertz.com</a>
               </p>
             </div>
           </div>

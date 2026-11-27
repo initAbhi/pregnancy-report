@@ -38,7 +38,7 @@ export class EmailService {
   }): Promise<void> {
     const downloadUrl = `${frontendUrl()}/download/${opts.downloadToken}`;
     const directUrl = `${apiPublicUrl()}/api/v1/download/${opts.downloadToken}/file`;
-    const from = envOptional('SMTP_FROM', 'noreply@trustexpertz.com');
+    const from = envOptional('SMTP_FROM', 'hello@trustexpertz.com');
     const subject = `Your Pregnancy Nutrition Guide — order ${opts.orderNumber}`;
 
     const text = `Hi ${opts.customerName},

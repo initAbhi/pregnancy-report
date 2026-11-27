@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "./BrandMark";
 
-export function MiniHeader({ supportEmail = "ajay.yadav914086@gmail.com" }: { supportEmail?: string }) {
+export function MiniHeader({ supportEmail = "support@trustexpertz.com" }: { supportEmail?: string }) {
   return (
     <div className="mini-header">
       <div className="wrap">

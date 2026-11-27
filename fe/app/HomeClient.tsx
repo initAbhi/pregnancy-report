@@ -72,7 +72,7 @@ export default function HomePage() {
         </div>
         <div className="hero-cta">
           <a className="btn" href="#pricing">
-            Get the guide · ₹99
+            Get the guide · ₹5
             <span className="arrow">
               →
             </span>
@@ -280,7 +280,7 @@ export default function HomePage() {
           </li>
         </ul>
         <a className="btn secondary" href="#pricing">
-          Get the guide · ₹99
+          Get the guide · ₹5
           <span className="arrow">
             →
           </span>
@@ -438,7 +438,7 @@ export default function HomePage() {
             A calm, week-by-week nutrition guide for all 40 weeks of pregnancy.
           </p>
           <div className="price">
-            ₹99
+            ₹5
           </div>
           <p className="per" style={{textDecoration: 'line-through'}}>
             ₹599
@@ -542,11 +542,11 @@ export default function HomePage() {
           </p>
         </div>
         <div className="support-actions">
-          <a className="support-link" href="https://wa.me/919140860635?text=Hi%2C%20I%20have%20a%20question%20about%20the%20Pregnancy%20Nutrition%20Guide." target="_blank" rel="noreferrer">
-            WhatsApp us
-          </a>
-          <a className="support-link secondary" href="mailto:ajay.yadav914086@gmail.com">
+          <a className="support-link" href="mailto:support@trustexpertz.com">
             Email support
+          </a>
+          <a className="support-link secondary" href="/contact">
+            Contact page
           </a>
         </div>
       </div>
@@ -587,7 +587,7 @@ export default function HomePage() {
             What&apos;s included in the Pregnancy Nutrition Guide?
           </summary>
           <p>
-            ₹99 for the complete Pregnancy Nutrition Guide: 140-page illustrated PDF guide, 40 weekly chapters, from week 1 to week 40, Trimester-by-trimester nutrition guidance, Simple Indian meal ideas and food lists, Week-by-week baby development notes. One-time purchase with instant access after payment.
+            ₹5 for the complete Pregnancy Nutrition Guide: 140-page illustrated PDF guide, 40 weekly chapters, from week 1 to week 40, Trimester-by-trimester nutrition guidance, Simple Indian meal ideas and food lists, Week-by-week baby development notes. One-time purchase with instant access after payment.
           </p>
         </details>
         <details>
@@ -595,7 +595,7 @@ export default function HomePage() {
             How much does it cost?
           </summary>
           <p>
-            Pregnancy Nutrition Guide is ₹99. One-time payment, no subscription.
+            Pregnancy Nutrition Guide is ₹5. One-time payment, no subscription.
           </p>
         </details>
         <details>
@@ -647,7 +647,7 @@ export default function HomePage() {
           </p>
         </div>
         <a href="#pricing" className="btn">
-          Get the guide · ₹99
+          Get the guide · ₹5
           <span className="arrow">
             →
           </span>
@@ -661,7 +661,7 @@ export default function HomePage() {
         <div>
           <small>Pregnancy Nutrition Guide</small>
           <strong>
-            <s className="mobilebar-was">₹599</s> ₹99
+            <s className="mobilebar-was">₹599</s> ₹5
           </strong>
         </div>
         <a className="btn" href="#pricing">

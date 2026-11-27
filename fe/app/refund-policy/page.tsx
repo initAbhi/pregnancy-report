@@ -93,8 +93,8 @@ export default function Page() {
         </h2>
         <p>
           Email
-          <a href="mailto:ajay.yadav914086@gmail.com">
-            ajay.yadav914086@gmail.com
+          <a href="mailto:support@trustexpertz.com">
+            support@trustexpertz.com
           </a>
           with:
         </p>
@@ -139,16 +139,16 @@ export default function Page() {
         </p>
         <div className="legal-note">
           Seller:
-          LibraryBase
+          TrustExpertz
           ·
-          Rambhau Mahalgi Chowk, Azad Nagar, Khemani Road, Ulhasnagar-2, Maharashtra 421002, India
+          India
           ·
-          ajay.yadav914086@gmail.com
-          · +91 9140860635
+          support@trustexpertz.com
+          · support@trustexpertz.com
           . Grievance officer:
-          Ajay Yadav
+          TrustExpertz Support
           ·
-          ajay.yadav914086@gmail.com
+          support@trustexpertz.com
           .
         </div>
         <p>

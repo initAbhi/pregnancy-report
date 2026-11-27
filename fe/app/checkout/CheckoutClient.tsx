@@ -397,10 +397,7 @@ export default function CheckoutClient() {
                     </div>
 
                     <p className="checkout-help">
-                      Need help? <a href={`mailto:${STORE.supportEmail}`}>Email us</a> or{" "}
-                      <a href={STORE.whatsappUrl} target="_blank" rel="noreferrer">
-                        WhatsApp us
-                      </a>
+                      Need help? <a href={`mailto:${STORE.supportEmail}`}>Email us</a>
                     </p>
                   </div>
                 </form>

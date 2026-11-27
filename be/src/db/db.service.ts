@@ -14,7 +14,7 @@ const PRODUCT_SEED = {
   slug: 'pregnancy-nutrition-guide',
   name: 'Pregnancy Nutrition Guide',
   subtitle: 'Science-backed nutrition for every trimester',
-  price_paise: 9900,
+  price_paise: 500,
   compare_at_paise: 59900,
   features: [
     'Trimester-wise meal plans',
@@ -132,7 +132,16 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
         slug, name, subtitle, price_paise, compare_at_paise, features,
         download_expiry_days, download_limit, cover_url, active
       ) VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, true)
-      ON CONFLICT (slug) DO NOTHING`,
+      ON CONFLICT (slug) DO UPDATE SET
+        name = EXCLUDED.name,
+        subtitle = EXCLUDED.subtitle,
+        price_paise = EXCLUDED.price_paise,
+        compare_at_paise = EXCLUDED.compare_at_paise,
+        features = EXCLUDED.features,
+        download_expiry_days = EXCLUDED.download_expiry_days,
+        download_limit = EXCLUDED.download_limit,
+        cover_url = EXCLUDED.cover_url,
+        active = true`,
       [
         PRODUCT_SEED.slug,
         PRODUCT_SEED.name,

@@ -15,8 +15,8 @@ export class StorefrontController {
       store: {
         name: envOptional('STORE_NAME') || 'Healthy Pregnancy',
         support_email:
-          envOptional('SUPPORT_EMAIL') || 'ajay.yadav914086@gmail.com',
-        support_phone: envOptional('SUPPORT_PHONE') || '+919140860635',
+          envOptional('SUPPORT_EMAIL') || 'support@trustexpertz.com',
+        support_phone: envOptional('SUPPORT_PHONE') || '',
       },
       checkout: {
         razorpay_available: Boolean(razorpayKey),
