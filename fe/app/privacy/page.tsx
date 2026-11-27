@@ -71,7 +71,7 @@ export default function Page() {
           Legal bases
         </h2>
         <p>
-          We process order and delivery data to perform our contract with you. We use analytics (browser measurement through Google Analytics for Firebase) and Meta advertising cookies by default, as described in the notice below, and you can turn them off at any time using the Cookie settings link in the footer. We also process data where necessary for fraud prevention, security, accounting and responding to support requests.
+          We process order and delivery data to perform our contract with you. We use analytics (Microsoft Clarity) and Meta advertising cookies by default, as described in the notice below, and you can turn them off at any time using the Cookie settings link in the footer. We also process data where necessary for fraud prevention, security, accounting and responding to support requests.
         </p>
         <h2>
           What we collect
@@ -144,15 +144,7 @@ export default function Page() {
           Analytics, cookies and Meta
         </h2>
         <p>
-          Analytics and advertising measurement are on by default. Essential cookies and storage keep the store and checkout secure. We load Google Analytics for Firebase, which sets first-party measurement cookies such as
-          <code>
-            _ga
-          </code>
-          and
-          <code>
-            {'_ga_<id>'}
-          </code>
-          and records page views and store events. We also load the Meta Pixel, which may set cookies such as
+          Analytics and advertising measurement are on by default. Essential cookies and storage keep the store and checkout secure. We load Microsoft Clarity for session analytics (heatmaps and anonymised interaction data) and the Meta Pixel for ads measurement, which may set cookies such as
           <code>
             _fbp
           </code>
@@ -160,7 +152,7 @@ export default function Page() {
           <code>
             _fbc
           </code>
-          . Browser purchase and funnel events may include order value and product identifiers. You can turn analytics and advertising measurement off at any time from Cookie settings; turning them off stops further events and pixels on your next page load.
+          . Browser purchase and funnel events may include order value and product identifiers. You can turn analytics and advertising measurement off at any time from Cookie settings; turning them off stops further Clarity and Meta scripts on your next page load.
         </p>
         <p>
           We use browser storage to remember your first-touch campaign details, a session identifier and your cart attribution during checkout. You can change or withdraw your cookie choice at any time using the

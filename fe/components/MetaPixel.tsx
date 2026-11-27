@@ -11,6 +11,8 @@ import {
   type MetaConsent,
 } from "@/lib/meta-pixel";
 
+export const CLARITY_PROJECT_ID = "zke0nohibr";
+
 function MetaPixelPageView() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -47,8 +49,9 @@ function CookieSettingsPanel() {
       <div className="cookie-panel-card">
         <h2>Cookie &amp; ad measurement</h2>
         <p>
-          We use essential cookies for checkout, plus Meta Pixel to measure ads and improve the
-          store. Analytics/ads are on by default. You can turn them off anytime.
+          We use essential cookies for checkout, Meta Pixel for ads, and Microsoft Clarity for
+          session analytics to improve the store. Measurement is on by default. You can turn it off
+          anytime.
         </p>
         <div className="cookie-panel-actions">
           <button
@@ -110,6 +113,13 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '${META_PIXEL_ID}');
 fbq('track', 'PageView');
+`}</Script>
+          <Script id="microsoft-clarity" strategy="afterInteractive">{`
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
 `}</Script>
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}
