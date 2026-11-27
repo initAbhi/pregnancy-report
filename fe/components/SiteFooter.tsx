@@ -48,6 +48,7 @@ export function SiteFooter({ homeAnchors = true }: { homeAnchors?: boolean }) {
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/terms">Terms of use</Link>
           <Link href="/refund-policy">Refund policy</Link>
+          <Link href="/shipping-policy">Shipping policy</Link>
           <Link href="/contact">Contact</Link>
           <button
             type="button"

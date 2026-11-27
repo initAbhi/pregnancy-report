@@ -6,6 +6,7 @@ const items = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/refund-policy", label: "Refund policy" },
+  { href: "/shipping-policy", label: "Shipping" },
   { href: "/contact", label: "Contact" },
   { href: "/#faq", label: "FAQs" },
 ] as const;
@@ -16,6 +17,7 @@ export type LegalActive =
   | "privacy"
   | "terms"
   | "refund-policy"
+  | "shipping-policy"
   | "contact";
 
 export function LegalNav({ active }: { active: LegalActive }) {
@@ -28,6 +30,7 @@ export function LegalNav({ active }: { active: LegalActive }) {
           (active === "privacy" && item.href === "/privacy") ||
           (active === "terms" && item.href === "/terms") ||
           (active === "refund-policy" && item.href === "/refund-policy") ||
+          (active === "shipping-policy" && item.href === "/shipping-policy") ||
           (active === "contact" && item.href === "/contact");
         return (
           <Link
