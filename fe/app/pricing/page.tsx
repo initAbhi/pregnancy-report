@@ -9,7 +9,7 @@ import { STORE } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Pricing | Healthy Pregnancy",
   description:
-    "Clear one-time pricing for the Pregnancy Nutrition Guide — ₹99 digital PDF, instant download, no subscription.",
+    "Clear one-time pricing for the Pregnancy Nutrition Guide — ₹49 digital PDF, instant download, no subscription.",
 };
 
 export default function PricingPage() {

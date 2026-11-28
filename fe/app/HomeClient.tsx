@@ -78,7 +78,7 @@ export default function HomePage() {
         </div>
         <div className="hero-cta">
           <a className="btn" href="#pricing">
-            Get the guide · ₹99
+            Get the guide · ₹49
             <span className="arrow">
               →
             </span>
@@ -286,7 +286,7 @@ export default function HomePage() {
           </li>
         </ul>
         <a className="btn secondary" href="#pricing">
-          Get the guide · ₹99
+          Get the guide · ₹49
           <span className="arrow">
             →
           </span>
@@ -444,7 +444,7 @@ export default function HomePage() {
             A calm, week-by-week nutrition guide for all 40 weeks of pregnancy.
           </p>
           <div className="price">
-            ₹99
+            ₹49
           </div>
           <p className="per" style={{textDecoration: 'line-through'}}>
             ₹599
@@ -593,7 +593,7 @@ export default function HomePage() {
             What&apos;s included in the Pregnancy Nutrition Guide?
           </summary>
           <p>
-            ₹99 for the complete Pregnancy Nutrition Guide: 140-page illustrated PDF guide, 40 weekly chapters, from week 1 to week 40, Trimester-by-trimester nutrition guidance, Simple Indian meal ideas and food lists, Week-by-week baby development notes. One-time purchase with instant access after payment.
+            ₹49 for the complete Pregnancy Nutrition Guide: 140-page illustrated PDF guide, 40 weekly chapters, from week 1 to week 40, Trimester-by-trimester nutrition guidance, Simple Indian meal ideas and food lists, Week-by-week baby development notes. One-time purchase with instant access after payment.
           </p>
         </details>
         <details>
@@ -601,7 +601,7 @@ export default function HomePage() {
             How much does it cost?
           </summary>
           <p>
-            Pregnancy Nutrition Guide is ₹99. One-time payment, no subscription.
+            Pregnancy Nutrition Guide is ₹49. One-time payment, no subscription.
           </p>
         </details>
         <details>
@@ -653,7 +653,7 @@ export default function HomePage() {
           </p>
         </div>
         <a href="#pricing" className="btn">
-          Get the guide · ₹99
+          Get the guide · ₹49
           <span className="arrow">
             →
           </span>
@@ -667,7 +667,7 @@ export default function HomePage() {
         <div>
           <small>Pregnancy Nutrition Guide</small>
           <strong>
-            <s className="mobilebar-was">₹599</s> ₹99
+            <s className="mobilebar-was">₹599</s> ₹49
           </strong>
         </div>
         <a className="btn" href="#pricing">

@@ -504,7 +504,7 @@ export default function CheckoutClient() {
                     </div>
                     <div className="summary-row">
                       <span>You save</span>
-                      <span className="summary-saving">₹500 off</span>
+                      <span className="summary-saving">₹550 off</span>
                     </div>
                     {couponApplied ? (
                       <div className="summary-row discount-row">

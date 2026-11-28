@@ -14,7 +14,7 @@ const PRODUCT_SEED = {
   slug: 'pregnancy-nutrition-guide',
   name: 'Pregnancy Nutrition Guide',
   subtitle: 'Science-backed nutrition for every trimester',
-  price_paise: 9900,
+  price_paise: 4900,
   compare_at_paise: 59900,
   features: [
     'Trimester-wise meal plans',
