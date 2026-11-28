@@ -88,7 +88,7 @@ export default function CheckoutClient() {
   }, [couponApplied]);
 
   useEffect(() => {
-    trackViewContent();
+    trackViewContent(STORE.pricePaise);
     trackInitiateCheckout(STORE.pricePaise);
   }, []);
 

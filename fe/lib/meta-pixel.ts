@@ -1,6 +1,15 @@
-import { STORE } from "@/lib/config";
-
+/**
+ * Meta Pixel helpers (health-safe payloads).
+ *
+ * Meta Business Tools Terms forbid sharing event data that implies health
+ * status (pregnancy, medical conditions, etc.). Do NOT send product names,
+ * slugs, categories, or URLs that contain health words in custom params.
+ * Keep only neutral ecommerce fields: value, currency, opaque SKU, num_items.
+ */
 export const META_PIXEL_ID = "1457345489352140";
+
+/** Opaque catalog id — no health words (not the real product slug). */
+export const META_CONTENT_ID = "TE-PDF-001";
 
 const CONSENT_KEY = "hp_ad_consent";
 const PURCHASE_KEY_PREFIX = "hp_meta_purchase_";
@@ -61,32 +70,36 @@ export function metaTrackCustom(
   fbq("trackCustom", event, params ?? {});
 }
 
+/** Neutral params only — safe for health-categorized sites. */
 export function productCatalogParams(extra?: Record<string, unknown>) {
   return {
-    content_ids: [STORE.productSlug],
-    content_name: STORE.productName,
+    content_ids: [META_CONTENT_ID],
     content_type: "product",
-    content_category: "Digital ebook",
-    value: STORE.pricePaise / 100,
     currency: "INR",
     ...extra,
   };
 }
 
-export function trackViewContent() {
-  metaTrack("ViewContent", productCatalogParams());
+export function trackViewContent(amountPaise?: number) {
+  metaTrack(
+    "ViewContent",
+    productCatalogParams(
+      typeof amountPaise === "number" ? { value: amountPaise / 100 } : undefined,
+    ),
+  );
 }
 
-export function trackInitiateCheckout(amountPaise = STORE.pricePaise) {
+export function trackInitiateCheckout(amountPaise: number) {
   metaTrack("InitiateCheckout", {
     ...productCatalogParams({ value: amountPaise / 100 }),
     num_items: 1,
   });
 }
 
-export function trackAddPaymentInfo(amountPaise = STORE.pricePaise) {
+export function trackAddPaymentInfo(amountPaise: number) {
   metaTrack("AddPaymentInfo", {
     ...productCatalogParams({ value: amountPaise / 100 }),
+    num_items: 1,
   });
 }
 
@@ -104,12 +117,13 @@ export function trackPurchase(opts: {
     /* continue */
   }
 
+  // Do not send email/phone/name — health sites + PII is high risk.
+  // eventID stays opaque for dedupe; avoid putting health words in params.
   metaTrack(
     "Purchase",
     {
       ...productCatalogParams({ value: opts.amountPaise / 100 }),
       num_items: 1,
-      order_id: opts.orderNumber,
     },
     { eventID: opts.orderNumber },
   );
@@ -117,7 +131,6 @@ export function trackPurchase(opts: {
 
 export function trackLead() {
   metaTrack("Lead", {
-    content_name: "Contact support",
     currency: "INR",
     value: 0,
   });

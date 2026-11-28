@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { STORE } from "@/lib/config";
 import {
   trackContact,
   trackLead,
@@ -9,7 +10,7 @@ import {
 
 export function MetaViewContent() {
   useEffect(() => {
-    trackViewContent();
+    trackViewContent(STORE.pricePaise);
   }, []);
   return null;
 }

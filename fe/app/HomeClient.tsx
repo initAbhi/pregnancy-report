@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { STORE } from "@/lib/config";
 import { trackViewContent } from "@/lib/meta-pixel";
 
 type Sample = { src: string; title: string; alt: string };
@@ -16,7 +17,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    trackViewContent();
+    trackViewContent(STORE.pricePaise);
   }, []);
 
   useEffect(() => {
