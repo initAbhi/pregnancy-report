@@ -46,7 +46,7 @@ export default function AboutPage() {
                 </li>
                 <li>
                   One-time purchase priced clearly on our{" "}
-                  <Link href="/pricing">pricing page</Link> (₹5 for the complete guide).
+                  <Link href="/pricing">pricing page</Link> (₹99 for the complete guide).
                 </li>
                 <li>
                   Instant delivery after successful payment via a secure download page and email
