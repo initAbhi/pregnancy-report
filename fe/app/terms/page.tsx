@@ -99,7 +99,7 @@ export default function Page() {
           Delivery
         </h2>
         <p>
-          After a successful payment, your download page opens immediately and we email the link to the address you provided. Your link is valid for 30 days and allows up to 5 downloads unless the product page states otherwise. If the link expires, you can request a fresh one from the resend page.
+          After a successful payment, your download page opens immediately and we email the link to the address you provided. Your purchase includes lifetime access. If you ever need a fresh link, you can request one from the resend page.
         </p>
         <p>
           Please use an accurate email address that belongs to you. If you do not receive the email, check spam and your promotions folder, then use the resend page or contact support.

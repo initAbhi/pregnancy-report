@@ -7,7 +7,7 @@ type VerifyBody = {
   razorpay_signature: string;
 };
 
-type CouponBody = { code: string };
+type CouponBody = { code: string; product_slug?: string };
 type ResendBody = { email: string; order_number?: string };
 
 @Controller('checkout')
@@ -21,7 +21,7 @@ export class CheckoutController {
 
   @Post('coupon')
   async coupon(@Body() body: CouponBody) {
-    const product = await this.orders.getStorefrontProduct();
+    const product = await this.orders.getStorefrontProduct(body.product_slug);
     const result = await this.orders.validateCoupon(body.code, product);
     return {
       valid: true,

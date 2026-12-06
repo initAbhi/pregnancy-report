@@ -8,32 +8,37 @@ export class StorefrontController {
 
   @Get()
   async storefront() {
-    const product = await this.orders.getStorefrontProduct();
+    const products = await this.orders.listStorefrontProducts();
+    const product =
+      products.find((p) => p.slug === 'complete-pregnancy-bundle') ??
+      products[0] ??
+      (await this.orders.getStorefrontProduct());
     const razorpayKey = envOptional('RAZORPAY_KEY_ID');
     const demo = envBool('DEMO_PAYMENTS', false);
+    const mapProduct = (p: (typeof products)[number]) => ({
+      slug: p.slug,
+      name: p.name,
+      subtitle: p.subtitle,
+      price_paise: p.price_paise,
+      compare_at_paise: p.compare_at_paise,
+      features: p.features,
+      cover_url: p.cover_url,
+      download_expiry_days: p.download_expiry_days,
+      download_limit: p.download_limit,
+    });
     return {
       store: {
         name: envOptional('STORE_NAME') || 'Healthy Pregnancy',
         support_email:
           envOptional('SUPPORT_EMAIL') || 'support@trustexpertz.com',
-        support_phone: envOptional('SUPPORT_PHONE') || '',
       },
       checkout: {
         razorpay_available: Boolean(razorpayKey),
         demo_available: demo,
         razorpay_key_id: razorpayKey || null,
       },
-      product: {
-        slug: product.slug,
-        name: product.name,
-        subtitle: product.subtitle,
-        price_paise: product.price_paise,
-        compare_at_paise: product.compare_at_paise,
-        features: product.features,
-        cover_url: product.cover_url,
-        download_expiry_days: product.download_expiry_days,
-        download_limit: product.download_limit,
-      },
+      product: mapProduct(product),
+      products: products.map(mapProduct),
     };
   }
 }
