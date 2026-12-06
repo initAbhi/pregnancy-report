@@ -49,7 +49,7 @@ export default function Page() {
           Delivery timeline
         </h2>
         <p>
-          Digital delivery is immediate after payment confirmation (usually under 1 minute). A backup download link is also emailed. Links remain active for 30 days with up to 5 downloads. If delivery fails, contact us within 7 days of purchase.
+          Digital delivery is immediate after payment confirmation (usually under 1 minute). A backup download link is also emailed with lifetime access. If delivery fails, contact us within 7 days of purchase.
         </p>
         <h2>
           When we will refund

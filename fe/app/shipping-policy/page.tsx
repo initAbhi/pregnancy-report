@@ -66,8 +66,8 @@ export default function Page() {
 
               <h2>Download link validity</h2>
               <p>
-                Download links remain active for <strong>30 days</strong> with up to{" "}
-                <strong>5 downloads</strong>. Save the PDF to your device after purchase. If your
+                Download links include <strong>lifetime access</strong>. Save the PDF to your
+                device after purchase. If your
                 link expires or you need another copy within the access window, contact us and we
                 will help.
               </p>

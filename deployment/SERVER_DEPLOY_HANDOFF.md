@@ -2,6 +2,33 @@
 
 Use this as the single source of truth for a new agent deploying an app on this machine.
 
+## Pregnancy store — mandatory after every deploy
+
+Live paid app with ads: `https://pregnancy.trustexpertz.com` / API `https://api-pregnancy.trustexpertz.com`.
+
+**Never announce a deploy as done until this passes:**
+
+```bash
+bun run verify:live
+# or: bash deployment/verify-live.sh
+```
+
+Frontend `NEXT_PUBLIC_*` is baked at **build** time. Always:
+
+```bash
+bun run build:fe:prod
+```
+
+A Nov 2026 incident baked `localhost:3091` into production JS → checkout `Failed to fetch` → real buyer lost. Do not repeat.
+
+After every FE extract on the VPS, merge static assets for Clarity:
+
+```bash
+bash deployment/merge-static-archive.sh
+```
+
+`/_next/static/` is served from `/var/www/pregnancy-guide/static-archive` with CORS so Microsoft Clarity can replay sessions with CSS. Wiping old hashes makes Clarity look like “unstyled HTML”.
+
 ---
 
 ## 1. Server identity

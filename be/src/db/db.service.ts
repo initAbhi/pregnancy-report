@@ -10,22 +10,45 @@ import { fileURLToPath } from 'node:url';
 import { Pool, type QueryResult, type QueryResultRow } from 'pg';
 import { envOptional, envString } from '../config/env.js';
 
-const PRODUCT_SEED = {
-  slug: 'pregnancy-nutrition-guide',
-  name: 'Pregnancy Nutrition Guide',
-  subtitle: 'Science-backed nutrition for every trimester',
-  price_paise: 4900,
-  compare_at_paise: 59900,
-  features: [
-    'Trimester-wise meal plans',
-    'Indian diet friendly recipes',
-    'Supplement & hydration guide',
-    'Instant PDF download',
-  ],
-  download_expiry_days: 30,
-  download_limit: 5,
-  cover_url: null as string | null,
-};
+const PRODUCT_SEEDS = [
+  {
+    slug: 'pregnancy-nutrition-guide',
+    name: 'Healthy Pregnancy Diet Guide',
+    subtitle: '140 illustrated pages for all 40 weeks, written around Indian food',
+    price_paise: 19900,
+    compare_at_paise: 29900,
+    features: [
+      'Week-by-week baby and mother pages',
+      'Indian meal ideas for each week',
+      '7-day vegetarian and non-vegetarian plans',
+      'Instant PDF · lifetime access',
+      'Get it in any language',
+    ],
+    download_expiry_days: 36500,
+    download_limit: 9999,
+    cover_url: null as string | null,
+  },
+  {
+    slug: 'complete-pregnancy-bundle',
+    name: 'Complete Pregnancy Bundle',
+    subtitle:
+      'Five printable guides for pregnancy, movement, birth, postpartum and newborn days',
+    price_paise: 49900,
+    compare_at_paise: 150000,
+    features: [
+      'Healthy Pregnancy Diet Guide — week-by-week Indian meals and baby notes',
+      'Move Together — gentle prenatal partner exercises',
+      'Hospital Bag & Birth Planner — calm packing and birth checklists',
+      'First 40 Days — postpartum recovery and newborn care planner',
+      'Newborn 90 Days + Log — daily feed, sleep and care trackers',
+      'Instant download · lifetime access',
+      'Get it in any language',
+    ],
+    download_expiry_days: 36500,
+    download_limit: 9999,
+    cover_url: null as string | null,
+  },
+];
 
 export type ProductRow = {
   id: number;
@@ -46,7 +69,7 @@ export type OrderRow = {
   order_number: string;
   product_id: number;
   customer_name: string;
-  email: string;
+  email: string | null;
   phone: string | null;
   amount_paise: number;
   status: 'pending' | 'paid' | 'failed' | 'refunded';
@@ -94,7 +117,9 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
       });
     }
     await this.ensureSchema();
-    await this.seedProduct();
+    await this.relaxOrderContactConstraints();
+    await this.seedProducts();
+    await this.seedCoupons();
   }
 
   async onModuleDestroy(): Promise<void> {
@@ -126,33 +151,57 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
     this.logger.log('Applied database schema');
   }
 
-  private async seedProduct(): Promise<void> {
+  private async relaxOrderContactConstraints(): Promise<void> {
     await this.pool.query(
-      `INSERT INTO products (
-        slug, name, subtitle, price_paise, compare_at_paise, features,
-        download_expiry_days, download_limit, cover_url, active
-      ) VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, true)
-      ON CONFLICT (slug) DO UPDATE SET
-        name = EXCLUDED.name,
-        subtitle = EXCLUDED.subtitle,
-        price_paise = EXCLUDED.price_paise,
-        compare_at_paise = EXCLUDED.compare_at_paise,
-        features = EXCLUDED.features,
-        download_expiry_days = EXCLUDED.download_expiry_days,
-        download_limit = EXCLUDED.download_limit,
-        cover_url = EXCLUDED.cover_url,
-        active = true`,
-      [
-        PRODUCT_SEED.slug,
-        PRODUCT_SEED.name,
-        PRODUCT_SEED.subtitle,
-        PRODUCT_SEED.price_paise,
-        PRODUCT_SEED.compare_at_paise,
-        JSON.stringify(PRODUCT_SEED.features),
-        PRODUCT_SEED.download_expiry_days,
-        PRODUCT_SEED.download_limit,
-        PRODUCT_SEED.cover_url,
-      ],
+      `ALTER TABLE orders ALTER COLUMN email DROP NOT NULL`,
+    ).catch(() => undefined);
+  }
+
+  private async seedProducts(): Promise<void> {
+    for (const product of PRODUCT_SEEDS) {
+      await this.pool.query(
+        `INSERT INTO products (
+          slug, name, subtitle, price_paise, compare_at_paise, features,
+          download_expiry_days, download_limit, cover_url, active
+        ) VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, true)
+        ON CONFLICT (slug) DO UPDATE SET
+          name = EXCLUDED.name,
+          subtitle = EXCLUDED.subtitle,
+          price_paise = EXCLUDED.price_paise,
+          compare_at_paise = EXCLUDED.compare_at_paise,
+          features = EXCLUDED.features,
+          download_expiry_days = EXCLUDED.download_expiry_days,
+          download_limit = EXCLUDED.download_limit,
+          cover_url = EXCLUDED.cover_url,
+          active = true`,
+        [
+          product.slug,
+          product.name,
+          product.subtitle,
+          product.price_paise,
+          product.compare_at_paise,
+          JSON.stringify(product.features),
+          product.download_expiry_days,
+          product.download_limit,
+          product.cover_url,
+        ],
+      );
+    }
+  }
+
+  private async seedCoupons(): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO coupons (code, type, value, active, max_uses, used_count, expires_at)
+       VALUES ('SAVE50', 'flat', 5000, true, NULL, 0, NULL)
+       ON CONFLICT (code) DO UPDATE SET
+         type = EXCLUDED.type,
+         value = EXCLUDED.value,
+         active = true,
+         max_uses = NULL,
+         expires_at = NULL`,
+    );
+    await this.pool.query(
+      `UPDATE coupons SET active = false WHERE code = 'SAVE49'`,
     );
   }
 }

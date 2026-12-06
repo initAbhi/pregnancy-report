@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS orders (
   order_number VARCHAR(32) UNIQUE NOT NULL,
   product_id INTEGER NOT NULL REFERENCES products (id),
   customer_name VARCHAR(255) NOT NULL,
-  email VARCHAR(255) NOT NULL,
+  email VARCHAR(255),
   phone VARCHAR(32),
   amount_paise INTEGER NOT NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'pending'

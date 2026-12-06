@@ -88,12 +88,7 @@ export default function DownloadPage() {
                 <p>
                   Order <strong>{meta?.order_number}</strong> · {meta?.product_name}
                 </p>
-                <p className="fine">
-                  {meta?.downloads_remaining} of {meta?.download_limit} downloads left
-                  {meta?.expires_at
-                    ? ` · link valid until ${new Date(meta.expires_at).toLocaleDateString("en-IN")}`
-                    : ""}
-                </p>
+                <p className="fine">Lifetime access · save the file to your device after download</p>
                 <a className="btn full" href={apiUrl(`/download/${encodeURIComponent(token)}/file`)}>
                   Download PDF
                   <span className="arrow">↓</span>

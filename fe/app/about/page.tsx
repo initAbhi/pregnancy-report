@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MiniHeader } from "@/components/MiniHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LegalNav } from "@/components/LegalNav";
+import { STORE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "About us | Healthy Pregnancy",
@@ -46,7 +47,7 @@ export default function AboutPage() {
                 </li>
                 <li>
                   One-time purchase priced clearly on our{" "}
-                  <Link href="/pricing">pricing page</Link> (₹49 for the complete guide).
+                  <Link href="/pricing">pricing page</Link> (single guide from {STORE.priceLabel}, or the complete bundle).
                 </li>
                 <li>
                   Instant delivery after successful payment via a secure download page and email

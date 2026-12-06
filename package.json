@@ -7,6 +7,8 @@
     "dev:be": "bun --cwd be run start:dev",
     "build:fe": "bun --cwd fe run build",
     "build:be": "bun --cwd be run build",
-    "build": "bun run build:be && bun run build:fe"
+    "build": "bun run build:be && bun run build:fe",
+    "verify:live": "bash deployment/verify-live.sh",
+    "build:fe:prod": "NEXT_PUBLIC_API_URL=https://api-pregnancy.trustexpertz.com/api/v1 NEXT_PUBLIC_SITE_URL=https://pregnancy.trustexpertz.com bun --cwd fe run build"
   }
 }

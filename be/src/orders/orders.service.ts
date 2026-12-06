@@ -6,7 +6,10 @@ import {
 import {
   generateDownloadToken,
   generateOrderNumber,
+  isValidEmail,
+  isValidIndianMobile,
   normalizeEmail,
+  normalizePhone,
 } from '../common/order.util.js';
 import { envBool } from '../config/env.js';
 import {
@@ -20,7 +23,7 @@ import { RazorpayService } from '../razorpay/razorpay.service.js';
 
 export type CheckoutBody = {
   customer_name: string;
-  email: string;
+  email?: string;
   phone?: string;
   coupon_code?: string;
   attribution?: Record<string, unknown>;
@@ -35,16 +38,24 @@ export class OrdersService {
     private readonly email: EmailService,
   ) {}
 
-  async getStorefrontProduct(): Promise<ProductRow> {
+  async getStorefrontProduct(slug?: string): Promise<ProductRow> {
+    const requested = slug?.trim() || 'complete-pregnancy-bundle';
     const result = await this.db.query<ProductRow>(
       `SELECT * FROM products WHERE slug = $1 AND active = true LIMIT 1`,
-      ['pregnancy-nutrition-guide'],
+      [requested],
     );
     const product = result.rows[0];
     if (!product) {
       throw new NotFoundException('Product not available');
     }
     return product;
+  }
+
+  async listStorefrontProducts(): Promise<ProductRow[]> {
+    const result = await this.db.query<ProductRow>(
+      `SELECT * FROM products WHERE active = true ORDER BY price_paise ASC`,
+    );
+    return result.rows;
   }
 
   async validateCoupon(
@@ -59,12 +70,25 @@ export class OrdersService {
 
   async createCheckout(body: CheckoutBody) {
     const name = body.customer_name?.trim();
-    const email = normalizeEmail(body.email ?? '');
-    if (!name || !email) {
-      throw new BadRequestException('customer_name and email are required');
+    if (!name) {
+      throw new BadRequestException('customer_name is required');
     }
 
-    const product = await this.getStorefrontProduct();
+    const emailRaw = normalizeEmail(body.email ?? '');
+    const phoneRaw = normalizePhone(body.phone ?? '');
+    if (emailRaw && !isValidEmail(emailRaw)) {
+      throw new BadRequestException('Please enter a valid email address');
+    }
+    if (phoneRaw && !isValidIndianMobile(phoneRaw)) {
+      throw new BadRequestException('Please enter a valid 10-digit mobile number');
+    }
+    if (!emailRaw && !phoneRaw) {
+      throw new BadRequestException('Please enter an email or a mobile number');
+    }
+    const email = emailRaw || null;
+    const phone = phoneRaw || null;
+
+    const product = await this.getStorefrontProduct(body.product_slug);
     let discountPaise = 0;
     let couponCode: string | null = null;
 
@@ -100,7 +124,7 @@ export class OrdersService {
         product.id,
         name,
         email,
-        body.phone?.trim() || null,
+        phone,
         amountPaise,
         couponCode,
         discountPaise,
@@ -132,7 +156,7 @@ export class OrdersService {
       razorpay_order_id: razorpayOrderId,
       razorpay_key_id: keyId || null,
       demo_available: demo,
-      customer: { name, email, phone: body.phone?.trim() || null },
+      customer: { name, email, phone },
       product: {
         slug: product.slug,
         name: product.name,
@@ -245,7 +269,7 @@ export class OrdersService {
     }
 
     await this.email.sendDownloadLink({
-      to: order.email,
+      to: email,
       customerName: order.customer_name,
       orderNumber: order.order_number,
       downloadToken: order.download_token,
@@ -256,9 +280,13 @@ export class OrdersService {
 
   async getDownloadMeta(token: string) {
     const row = await this.db.query<
-      OrderRow & { download_limit: number; product_name: string }
+      OrderRow & {
+        download_limit: number;
+        product_name: string;
+        product_slug: string;
+      }
     >(
-      `SELECT o.*, p.download_limit, p.name AS product_name
+      `SELECT o.*, p.download_limit, p.name AS product_name, p.slug AS product_slug
        FROM orders o
        JOIN products p ON p.id = o.product_id
        WHERE o.download_token = $1`,
@@ -279,7 +307,7 @@ export class OrdersService {
       customer_name: order.customer_name,
       email: order.email,
       product_name: order.product_name,
-      product_slug: 'pregnancy-nutrition-guide',
+      product_slug: order.product_slug,
       expires_at: order.download_expires_at,
       download_count: order.download_count,
       download_limit: order.download_limit,
@@ -392,7 +420,7 @@ export class OrdersService {
     }
 
     order = (await this.requireOrder(opts.orderNumber)) as OrderRow;
-    if (order.download_token) {
+    if (order.download_token && order.email) {
       await this.email.sendDownloadLink({
         to: order.email,
         customerName: order.customer_name,

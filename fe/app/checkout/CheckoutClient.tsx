@@ -1,10 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { MiniHeader } from "@/components/MiniHeader";
 import { apiJson } from "@/lib/api";
-import { STORE } from "@/lib/config";
+import {
+  DEFAULT_COUPON_CODE,
+  DEFAULT_PRODUCT_SLUG,
+  PRODUCTS,
+  STORE,
+  formatSaveLabel,
+  getProduct,
+} from "@/lib/config";
 import {
   trackAddPaymentInfo,
   trackInitiateCheckout,
@@ -28,8 +36,23 @@ type CheckoutResponse = {
   razorpay_order_id: string;
   razorpay_key_id: string | null;
   demo_available: boolean;
-  customer: { name: string; email: string; phone: string | null };
+  customer: { name: string; email: string | null; phone: string | null };
 };
+
+function isValidEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
+function normalizePhoneDigits(value: string) {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits;
+}
+
+function isValidIndianMobile(value: string) {
+  return /^[6-9]\d{9}$/.test(normalizePhoneDigits(value));
+}
 
 type VerifyResponse = {
   ok: boolean;
@@ -67,12 +90,16 @@ function formatInr(paise: number) {
 }
 
 export default function CheckoutClient() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const planSlug = searchParams.get("plan") || DEFAULT_PRODUCT_SLUG;
+  const product = useMemo(() => getProduct(planSlug), [planSlug]);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
-  const [couponOpen, setCouponOpen] = useState(false);
-  const [coupon, setCoupon] = useState("");
+  const [coupon, setCoupon] = useState(DEFAULT_COUPON_CODE);
   const [couponApplied, setCouponApplied] = useState<{
     code: string;
     discount_paise: number;
@@ -84,13 +111,25 @@ export default function CheckoutClient() {
 
   const totalPaise = useMemo(() => {
     const discount = couponApplied?.discount_paise ?? 0;
-    return Math.max(100, STORE.pricePaise - discount);
-  }, [couponApplied]);
+    return Math.max(100, product.pricePaise - discount);
+  }, [couponApplied, product.pricePaise]);
 
   useEffect(() => {
-    trackViewContent(STORE.pricePaise);
-    trackInitiateCheckout(STORE.pricePaise);
-  }, []);
+    trackViewContent(product.pricePaise);
+    trackInitiateCheckout(product.pricePaise);
+  }, [product.pricePaise]);
+
+  useEffect(() => {
+    setCouponApplied(null);
+    setCouponError(null);
+    setCoupon((current) => current.trim() || DEFAULT_COUPON_CODE);
+  }, [product.slug]);
+
+  function selectPlan(slug: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("plan", slug);
+    router.replace(`/checkout?${params.toString()}`, { scroll: false });
+  }
 
   async function applyCoupon() {
     setCouponError(null);
@@ -100,7 +139,7 @@ export default function CheckoutClient() {
         discount_paise: number;
       }>("/checkout/coupon", {
         method: "POST",
-        body: JSON.stringify({ code: coupon.trim() }),
+        body: JSON.stringify({ code: coupon.trim(), product_slug: product.slug }),
       });
       setCouponApplied({ code: data.code, discount_paise: data.discount_paise });
     } catch (e) {
@@ -117,8 +156,22 @@ export default function CheckoutClient() {
       return;
     }
     setConsentError(false);
-    if (!name.trim() || !email.trim()) {
-      setError("Please enter your full name and email.");
+    if (!name.trim()) {
+      setError("Please enter your full name.");
+      return;
+    }
+    const emailValue = email.trim();
+    const phoneValue = normalizePhoneDigits(phone);
+    if (emailValue && !isValidEmail(emailValue)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (phone.trim() && !isValidIndianMobile(phone)) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (!emailValue && !phoneValue) {
+      setError("Please enter an email or a mobile number.");
       return;
     }
 
@@ -128,10 +181,10 @@ export default function CheckoutClient() {
         method: "POST",
         body: JSON.stringify({
           customer_name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim() || undefined,
+          email: emailValue || undefined,
+          phone: phoneValue || undefined,
           coupon_code: couponApplied?.code,
-          product_slug: STORE.productSlug,
+          product_slug: product.slug,
         }),
       });
 
@@ -146,7 +199,7 @@ export default function CheckoutClient() {
         trackPurchase({
           orderNumber: checkout.order_number,
           amountPaise: checkout.amount_paise,
-          email: checkout.customer.email,
+          email: checkout.customer.email || undefined,
         });
         window.location.href = `/download/${verified.download_token}`;
         return;
@@ -169,12 +222,12 @@ export default function CheckoutClient() {
         amount: checkout.amount_paise,
         currency: checkout.currency || "INR",
         name: STORE.name,
-        description: STORE.productName,
+        description: product.name,
         order_id: checkout.razorpay_order_id,
         prefill: {
           name: checkout.customer.name,
-          email: checkout.customer.email,
-          contact: checkout.customer.phone || undefined,
+          ...(checkout.customer.email ? { email: checkout.customer.email } : {}),
+          ...(checkout.customer.phone ? { contact: checkout.customer.phone } : {}),
         },
         theme: { color: "#d8467e" },
         handler: async (response: {
@@ -196,7 +249,7 @@ export default function CheckoutClient() {
             trackPurchase({
               orderNumber: checkout.order_number,
               amountPaise: checkout.amount_paise,
-              email: checkout.customer.email,
+              email: checkout.customer.email || undefined,
             });
             window.location.href = `/download/${verified.download_token}`;
           } catch (err) {
@@ -240,17 +293,17 @@ export default function CheckoutClient() {
             <div className="checkout-head">
               <span className="eyebrow">SECURE CHECKOUT</span>
               <h1>
-                One little step before <em>your guide.</em>
+                One little step before <em>your download.</em>
               </h1>
               <p>
-                Choose your guide, add your details and pay securely. Your download page opens the
-                moment the payment is confirmed.
+                Choose the single PDF or the full bundle, add your details and pay securely. Your
+                download page opens the moment the payment is confirmed.
               </p>
             </div>
 
             <div className="checkout-progress" aria-label="Checkout progress">
               <span className="checkout-step done">
-                <i>✓</i> Choose guide
+                <i>✓</i> Choose plan
               </span>
               <span className="checkout-step active">
                 <i>2</i> Details & payment
@@ -263,28 +316,45 @@ export default function CheckoutClient() {
             <div className="checkout-layout">
               <div className="checkout-main">
                 <div className="plan-picker-label">
-                  <span>Your guide</span>
+                  <span>Your plan</span>
                   <span className="pill-soft">Instant digital delivery</span>
                 </div>
-                <div className="plan-picker" role="radiogroup" aria-label="Choose a guide">
-                  <button type="button" role="radio" aria-checked className="plan-option active">
-                    <small>Selected</small>
-                    <strong>{STORE.productName}</strong>
-                    <span className="plan-price">
-                      <b>{STORE.priceLabel}</b>
-                      <s>{STORE.compareLabel}</s>
-                    </span>
-                    <span className="plan-check" aria-hidden>
-                      ✓
-                    </span>
-                  </button>
+                <div className="plan-picker" role="radiogroup" aria-label="Choose a plan">
+                  {PRODUCTS.map((option) => {
+                    const selected = option.slug === product.slug;
+                    return (
+                      <button
+                        key={option.slug}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        className={`plan-option${selected ? " active" : ""}`}
+                        onClick={() => selectPlan(option.slug)}
+                      >
+                        <small>{option.badge || option.shortName}</small>
+                        <strong>{option.name}</strong>
+                        <span className="plan-price">
+                          <b>{option.priceLabel}</b>
+                          <s>{option.compareLabel}</s>
+                        </span>
+                        <span className="plan-check" aria-hidden>
+                          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M2.5 6.2 4.8 8.5 9.5 3.5" />
+                          </svg>
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <form className="checkout-card" noValidate onSubmit={onSubmit}>
                   <div className="checkout-card-head">
                     <div>
                       <h2>Where should we send it?</h2>
-                      <p>Your download link and receipt will be emailed to you.</p>
+                      <p>
+                        You can download the PDF right after payment. Enter an email or mobile
+                        number — one is required so we can share the PDF with you.
+                      </p>
                     </div>
                     <span className="checkout-lock">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
@@ -297,7 +367,7 @@ export default function CheckoutClient() {
 
                   <div className="checkout-card-body">
                     <div className="field-grid">
-                      <div className="field">
+                      <div className="field full">
                         <label htmlFor="checkout-name">Full name</label>
                         <input
                           id="checkout-name"
@@ -311,27 +381,9 @@ export default function CheckoutClient() {
                         />
                       </div>
                       <div className="field">
-                        <label htmlFor="checkout-phone">
-                          Mobile number <span className="optional-label">(optional)</span>
+                        <label htmlFor="checkout-email">
+                          Email address <span className="optional-label">optional</span>
                         </label>
-                        <div className="phone-input">
-                          <span>+91</span>
-                          <input
-                            id="checkout-phone"
-                            name="phone"
-                            type="tel"
-                            inputMode="numeric"
-                            autoComplete="tel-national"
-                            maxLength={10}
-                            placeholder="98765 43210"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                          />
-                        </div>
-                        <p className="field-hint">Only used if we need to help with your order.</p>
-                      </div>
-                      <div className="field full">
-                        <label htmlFor="checkout-email">Email address</label>
                         <input
                           id="checkout-email"
                           name="email"
@@ -340,11 +392,34 @@ export default function CheckoutClient() {
                           placeholder="you@example.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          required
                         />
-                        <p className="field-hint">Use the email where you would like your download link.</p>
+                      </div>
+                      <div className="field">
+                        <label htmlFor="checkout-phone">
+                          Mobile number <span className="optional-label">optional</span>
+                        </label>
+                        <div className="phone-input">
+                          <span>+91</span>
+                          <input
+                            id="checkout-phone"
+                            name="tel"
+                            type="tel"
+                            inputMode="numeric"
+                            autoComplete="tel-national"
+                            placeholder="10-digit mobile"
+                            value={phone}
+                            onChange={(e) => {
+                              const next = e.target.value.replace(/\D/g, "").slice(0, 10);
+                              setPhone(next);
+                            }}
+                            maxLength={10}
+                          />
+                        </div>
                       </div>
                     </div>
+                    <p className="field-hint" style={{ marginTop: 8 }}>
+                      Email, mobile, or both — one is required so we can share the PDF.
+                    </p>
 
                     <label className={`consent-row${consentError ? " error" : ""}`}>
                       <input
@@ -435,68 +510,80 @@ export default function CheckoutClient() {
                     <span>Digital download</span>
                   </div>
                   <div className="summary-product">
-                    <img src="/images/book-cover.webp" alt={STORE.productName} />
+                    <img src={product.cover} alt={product.name} />
                     <div>
-                      <h3>{STORE.productName}</h3>
-                      <p>A calm, week-by-week nutrition guide for all 40 weeks of pregnancy.</p>
+                      <h3>{product.name}</h3>
+                      <p>{product.subtitle}</p>
                     </div>
                   </div>
                   <ul className="summary-features">
-                    <li>140-page illustrated PDF guide</li>
-                    <li>40 weekly chapters, from week 1 to week 40</li>
-                    <li>Trimester-by-trimester nutrition guidance</li>
-                    <li>Simple Indian meal ideas and food lists</li>
+                    {product.features.slice(0, 4).map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
                   </ul>
 
-                  {couponOpen || couponApplied ? (
-                    <div className="coupon-box">
-                      <label htmlFor="coupon">Have a coupon?</label>
-                      <div className="coupon-input-row">
-                        <input
-                          id="coupon"
-                          type="text"
-                          value={coupon}
-                          onChange={(e) => {
-                            setCoupon(e.target.value.toUpperCase());
+                  <div
+                    className={`coupon-offer${couponApplied ? " is-applied" : " is-ready"}`}
+                  >
+                    <div className="coupon-offer-head">
+                      <span className="coupon-offer-badge">₹50 OFF</span>
+                      <div>
+                        <strong>
+                          {couponApplied
+                            ? "Extra ₹50 saved"
+                            : "Extra ₹50 off ready for you"}
+                        </strong>
+                        <p>
+                          {couponApplied
+                            ? `${couponApplied.code} unlocked · −${formatInr(couponApplied.discount_paise)}`
+                            : `Code ${DEFAULT_COUPON_CODE} is filled in — tap Apply to unlock it`}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="coupon-input-row">
+                      <input
+                        id="coupon"
+                        type="text"
+                        value={coupon}
+                        onChange={(e) => {
+                          setCoupon(e.target.value.toUpperCase());
+                          setCouponError(null);
+                          if (couponApplied) setCouponApplied(null);
+                        }}
+                        placeholder="Enter code"
+                        autoComplete="off"
+                        aria-label="Coupon code"
+                      />
+                      {couponApplied ? (
+                        <button
+                          type="button"
+                          className="coupon-remove"
+                          onClick={() => {
+                            setCouponApplied(null);
+                            setCoupon(DEFAULT_COUPON_CODE);
                             setCouponError(null);
                           }}
-                          placeholder="Enter code"
-                          autoComplete="off"
-                        />
-                        {couponApplied ? (
-                          <button
-                            type="button"
-                            className="coupon-remove"
-                            onClick={() => {
-                              setCouponApplied(null);
-                              setCoupon("");
-                            }}
-                          >
-                            Remove
-                          </button>
-                        ) : (
-                          <button type="button" className="coupon-apply" onClick={applyCoupon} disabled={!coupon.trim()}>
-                            Apply
-                          </button>
-                        )}
-                      </div>
-                      {couponApplied ? (
-                        <p className="coupon-success">
-                          {couponApplied.code} applied · −{formatInr(couponApplied.discount_paise)}
-                        </p>
-                      ) : null}
-                      {couponError ? <p className="coupon-error">{couponError}</p> : null}
+                        >
+                          Remove
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="coupon-apply coupon-apply-flash"
+                          onClick={applyCoupon}
+                          disabled={!coupon.trim()}
+                        >
+                          Apply ₹50 off
+                        </button>
+                      )}
                     </div>
-                  ) : (
-                    <button type="button" className="coupon-toggle" onClick={() => setCouponOpen(true)}>
-                      Have a coupon code?
-                    </button>
-                  )}
+                    {couponError ? <p className="coupon-error">{couponError}</p> : null}
+                  </div>
 
                   <div className="summary-totals">
                     <div className="summary-row">
-                      <span>{STORE.productName}</span>
-                      <span>{STORE.priceLabel}</span>
+                      <span>{product.name}</span>
+                      <span>{product.priceLabel}</span>
                     </div>
                     <div className="summary-row">
                       <span>Digital delivery</span>
@@ -504,7 +591,7 @@ export default function CheckoutClient() {
                     </div>
                     <div className="summary-row">
                       <span>You save</span>
-                      <span className="summary-saving">₹550 off</span>
+                      <span className="summary-saving">{formatSaveLabel(product)}</span>
                     </div>
                     {couponApplied ? (
                       <div className="summary-row discount-row">
@@ -522,8 +609,8 @@ export default function CheckoutClient() {
                     <strong>What happens next</strong>
                     <ul>
                       <li>Your download page opens immediately after payment.</li>
-                      <li>A backup link is emailed to you.</li>
-                      <li>30-day access · 5 downloads.</li>
+                      <li>We can also share the PDF on the email or mobile you enter.</li>
+                      <li>Lifetime access · download anytime.</li>
                     </ul>
                   </div>
                 </div>

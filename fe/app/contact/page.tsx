@@ -50,7 +50,7 @@ export default function Page() {
           <a href="mailto:support@trustexpertz.com">
             support@trustexpertz.com
           </a>
-          . Please avoid sharing payment details over the phone.
+          . Please avoid sharing payment card or UPI details by email.
         </p>
         <h2>
           Common requests

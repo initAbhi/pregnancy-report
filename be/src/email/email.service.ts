@@ -45,7 +45,7 @@ export class EmailService {
 
 Thank you for your purchase (${opts.orderNumber}).
 
-Download your PDF (valid for 30 days, up to 5 downloads):
+Download your PDF (lifetime access):
 ${downloadUrl}
 
 Direct link:
@@ -55,7 +55,7 @@ ${directUrl}
 
     const html = `<p>Hi ${escapeHtml(opts.customerName)},</p>
 <p>Thank you for your purchase (<strong>${escapeHtml(opts.orderNumber)}</strong>).</p>
-<p><a href="${downloadUrl}">Download your PDF</a> (30-day access, up to 5 downloads).</p>
+<p><a href="${downloadUrl}">Download your PDF</a> (lifetime access).</p>
 <p>Or use this direct link:<br/><a href="${directUrl}">${directUrl}</a></p>
 <p>— TrustExpertz</p>`;
 
